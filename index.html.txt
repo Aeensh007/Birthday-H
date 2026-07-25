@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تولدت مبارک خوشگله 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Vazirmatn', sans-serif;
+    background:#ffffff;
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    text-align:center;
+    z-index:10;
+}
+
+.title{
+    font-size:clamp(2.5rem, 7vw, 5rem);
+    font-weight:700;
+    color:#ff5fa2;
+    text-shadow:
+        0 0 10px rgba(255,95,162,.25),
+        0 0 20px rgba(255,95,162,.15);
+    animation: glow 3s ease-in-out infinite;
+}
+
+.heart-center{
+    margin-top:20px;
+    font-size:2.5rem;
+    color:#ff4f9a;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat{
+    0%,100%{transform:scale(1);}
+    25%{transform:scale(1.15);}
+    40%{transform:scale(1);}
+    60%{transform:scale(1.25);}
+}
+
+@keyframes glow{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-5px);
+    }
+}
+
+.floating-heart{
+    position:absolute;
+    color:#ff8fc0;
+    user-select:none;
+    pointer-events:none;
+    animation: float linear infinite;
+    opacity:.8;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(110vh) rotate(0deg);
+    }
+    to{
+        transform:translateY(-120px) rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="title">تولدت مبارک خوشگله 🎂💖</div>
+    <div class="heart-center">❤️</div>
+</div>
+
+<script>
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("floating-heart");
+
+    heart.innerHTML = Math.random() > 0.5 ? "💖" : "💕";
+
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = (15 + Math.random() * 30) + "px";
+
+    const duration = 8 + Math.random() * 10;
+    heart.style.animationDuration = duration + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, duration * 1000);
+}
+
+setInterval(createHeart, 250);
+
+for(let i = 0; i < 25; i++){
+    setTimeout(createHeart, i * 200);
+}
+</script>
+
+</body>
+</html>
